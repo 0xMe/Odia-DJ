@@ -1,185 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odia DJ Music</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Browse, play and download Odia DJ tracks from eight sources in one place.">
+    <meta name="theme-color" content="#12110F">
+    <title>Odia DJ Music — Listening Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="https://cdn.jsdelivr.net/gh/0xMe/Odia-DJ@refs/heads/main/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://odia-dj-music.onrender.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="https://cdn.jsdelivr.net/gh/0xMe/Odia-DJ@main/site.webmanifest">
+    <link rel="preconnect" href="https://odia-dj-music.priyabrataghadai66.workers.dev">
 </head>
+<body>
+    <canvas id="bgWave" class="bg-wave" aria-hidden="true"></canvas>
 
-<body class="bg-gray-900 min-h-screen Cabin">
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float"></div>
-        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-primary-700 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay: 2s"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-primary-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay: 4s"></div>
-    </div>
-    <div class="container mx-auto px-4 py-8 max-w-7xl relative z-10">
-        <header class="text-center mb-12">
-            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 mb-6 animate-glow">
-                <img src="android-chrome-512x512.png" alt="">
+    <aside class="rail" aria-label="Primary navigation">
+        <a class="rail-logo" href="#" aria-label="Odia DJ Music home"><span></span></a>
+        <nav class="rail-links">
+            <button class="rail-link active" data-view="home" type="button" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover</span></button>
+            <button class="rail-link" data-view="top" type="button"><i class="fa-solid fa-arrow-trend-up"></i><span>Top DLs</span></button>
+            <button class="rail-link" data-view="newest" type="button"><i class="fa-solid fa-shuffle"></i><span>Newest</span></button>
+            <button class="rail-link" data-view="settings" type="button"><i class="fa-solid fa-sliders"></i><span>Settings</span></button>
+        </nav>
+        <div class="rail-foot" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></div>
+    </aside>
+
+    <div class="page">
+        <header class="topbar">
+            <div class="context-line">
+                <span class="mono label">Catalogue / Odia DJ archive</span>
+                <span class="mono dim">Bhubaneswar · Cuttack · Sambalpur</span>
             </div>
-            <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-200 mb-3">
-                Odia DJ Music
-            </h1>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Discover and stream the best Odia DJ tracks from multiple sources in one place</p>
+            <div class="topbar-row">
+                <div class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Search songs, DJs, remixes…" aria-label="Search tracks">
+                    <kbd class="keycap">/</kbd>
+                    <button id="searchBtn" class="search-go" type="button" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="topbar-tools">
+                    <div class="select-field">
+                        <i class="fa-solid fa-globe"></i>
+                        <select id="siteSelector" aria-label="Select source"></select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div id="apiStatus" class="status-line idle" role="status" aria-live="polite" title="Connecting"><span class="status-dot"></span><span id="apiStatusText">Connecting</span></div>
+                    <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to light theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                </div>
+            </div>
         </header>
-        <div class="mb-5 bg-gray-900 bg-opacity-80 backdrop-blur-md rounded-3xl px-5 pt-5 shadow-2xl border border-gray-800">
-            <div class="grid md:grid-cols-12 gap-6">
-                <div class="md:col-span-3 relative">
-                    <label class="block text-sm font-medium text-gray-300 mb-3 flex items-center gap-2">
-                        <i class="fas fa-globe text-indigo-400"></i> Select Site
-                    </label>
-                    <div class="relative">
-                        <select id="siteSelector" class="appearance-none w-full px-4 py-3.5 bg-gray-800 border border-gray-700 rounded-2xl text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition cursor-pointer">
-                            <option value="odishadjs.net">🌐 odishadjs.net</option>
-                            <option value="remixodia.net">🎶 remixodia.net</option>
-                            <option value="shareclub.in">🔊 shareclub.in</option>
-                            <option value="jbclub.in">🎧 jbclub.in</option>
-                            <option value="odisharemix.com">🎵 odisharemix.com</option>
-                            <option value="swagatamobile.in">📀 swagatamobile.in</option>
-                            <option value="odiabazar.in">🎼 odiabazar.in</option>
-                            <option value="odiasongz.com">🎹 odiasongz.com</option>
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-gray-400">
-                            <i class="fas fa-chevron-down"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:col-span-7">
-                    <label class="block text-sm font-medium text-gray-300 mb-3">
-                        <i class="fas fa-search mr-2 text-indigo-400"></i>Search Tracks
-                    </label>
-                    <div class="relative">
-                        <input type="text" id="searchInput" placeholder="Search for DJ tracks, artists, or albums..." class="outline-none w-full px-4 py-3.5 pl-12 bg-gray-800 border border-gray-700 rounded-2xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-200 transition">
-                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                    </div>
-                </div>
-                <div class="md:col-span-2 flex items-end">
-                    <button id="searchBtn" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-6 py-3.5 rounded-2xl font-semibold hover:shadow-lg transform hover:scale-[1.02] transition flex items-center justify-center">
-                        <i class="fas fa-search mr-2"></i> Search
-                    </button>
-                </div>
-            </div>
-            <div class="mt-6 flex justify-end">
-                <button id="toggleAdvanced" class="text-gray-400 hover:text-indigo-400 font-medium flex items-center gap-2 transition">
-                    <i class="fas fa-sliders-h"></i> Advanced Options
-                </button>
-            </div>
-            <div id="advancedOptions" class="mt-5 grid grid-cols-1 md:grid-cols-4 gap-5 max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                <div class="relative flex justify-center">
-                    <div class="w-[99%]">
-                        <label class="block text-sm font-medium text-gray-300 mb-3 flex items-center gap-2">
-                            <i class="fas fa-equals text-indigo-400"></i> Search Minimum Score
-                        </label>
-                        <input type="range" id="minScore" min="0" max="100" value="80" class="w-full accent-indigo-500 cursor-pointer">
-                        <div class="flex justify-between text-xs text-gray-400 mt-2">
-                            <span>0</span>
-                            <span id="minScoreValue" class="text-indigo-400 font-semibold">80</span>
-                            <span>100</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative flex justify-center">
-                    <div class="w-[99%]">
-                        <label class="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                            <i class="fas fa-list-ol text-indigo-400"></i> Results per page
-                        </label>
-                        <div class="relative">
-                            <select id="limitSelector" class="appearance-none w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-2xl text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent cursor-pointer transition">
-                                <option value="10">10 per page</option>
-                                <option value="20" selected>20 per page</option>
-                                <option value="50">50 per page</option>
-                                <option value="100">100 per page</option>
-                            </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-gray-400">
-                                <i class="fas fa-chevron-down"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative flex justify-center">
-                    <div class="w-[99%]">
-                        <label class="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                            <i class="fas fa-server text-indigo-400"></i> Select API Server
-                        </label>
-                        <div class="relative">
-                            <select id="serverSelector" class="appearance-none w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-2xl text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent cursor-pointer transition">
-                                <option value="https://odia-dj.priyabrataghadai383.workers.dev/api" selected>Cloudflare Workers</option>
-                                <option value="https://odia-dj-music.onrender.com/api">Render Server</option>
-                            </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-gray-400">
-                                <i class="fas fa-chevron-down"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex pb-5 items-end">
-                    <button id="randomBtn" class="w-full bg-indigo-700 hover:bg-indigo-600 text-white px-4 py-3 rounded-2xl font-medium transition flex items-center justify-center">
-                        <i class="fas fa-random mr-2"></i> Random Track
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div id="nowPlaying" class="glass-effect rounded-3xl p-6 mb-5 hidden sticky top-2 z-20 shadow-xl">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-4">
-                    <div class="wave-animation" id="nowPlayingAnimation">
-                        <span></span><span></span><span></span><span></span>
-                    </div>
-                    <div>
-                        <p class="text-white font-semibold text-lg" id="nowPlayingTitle">Track Title</p>
-                        <p class="text-indigo-300 text-sm" id="nowPlayingSite">Site Name</p>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <button id="nowPlayingPrev" class="text-gray-300 hover:text-indigo-400 transition p-2 rounded-full hover:bg-gray-800">
-                        <i class="fas fa-step-backward text-lg"></i>
-                    </button>
-                    <button id="nowPlayingPlayPause" class="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white w-12 h-12 rounded-full flex items-center justify-center hover:shadow-lg transition">
-                        <i class="fas fa-pause text-lg" id="nowPlayingIcon"></i>
-                    </button>
-                    <button id="nowPlayingNext" class="text-gray-300 hover:text-indigo-400 transition p-2 rounded-full hover:bg-gray-800">
-                        <i class="fas fa-step-forward text-lg"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="mt-4 flex items-center space-x-2">
-                <span id="nowPlayingCurrentTime" class="text-gray-400 text-xs">0:00</span>
-                <input type="range" id="seekbar" min="0" max="100" value="0" class="flex-1 accent-indigo-500 cursor-pointer">
-                <span id="nowPlayingDuration" class="text-gray-400 text-xs">0:00</span>
-            </div>
-        </div>
-        <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        </div>
-        <div id="pagination" class="mt-8 flex flex-col md:flex-row justify-between items-center gap-6 hidden">
-            <div class="flex gap-2">
-                <button id="prevBtn" class="p-2 bg-dark-200 text-gray-300 rounded-2xl hover:bg-dark-300 transition disabled:opacity-50 disabled:cursor-not-allowed border border-dark-300 font-medium">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <div id="pageNumbers" class="flex gap-2"></div>
-                <button id="nextBtn" class="p-2 bg-dark-200 text-gray-300 rounded-2xl hover:bg-dark-300 transition disabled:opacity-50 disabled:cursor-not-allowed border border-dark-300 font-medium">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <footer class="mb-2 text-center text-gray-500 text-sm">
-        <p>All music rights belong to their respective owners.</p>
-    </footer>
-    <script src="app.js"></script>
-    <script src="handleMusicPlayer.js"></script>
-</body>
 
+        <main class="content">
+            <!-- Discover -->
+            <div id="view-home" class="view active">
+                <section class="hero" aria-labelledby="heroTitle">
+                    <div class="hero-copy">
+                        <span class="vault-tag"><span></span> Archive · 8 live portals</span>
+                        <h1 id="heroTitle">Odia DJ tracks,<br>all in one place.</h1>
+                        <p>Browse, stream and download club bootlegs, Sambalpuri folk mixes and festival anthems directly from the source.</p>
+                        <div class="hero-actions">
+                            <button id="exploreBtn" class="button amber" type="button">Browse tracks <i class="fa-solid fa-arrow-down"></i></button>
+                            <button id="randomBtn" class="button quiet" type="button"><i class="fa-solid fa-shuffle"></i> Surprise me</button>
+                        </div>
+                    </div>
+                    <div class="sleeve" aria-hidden="true">
+                        <div class="groove groove-1"></div><div class="groove groove-2"></div><div class="groove groove-3"></div>
+                        <div class="sleeve-top"><span class="mono">Odia DJ archive</span><span class="sleeve-count">Collection</span></div>
+                        <div class="sleeve-center"><span class="rule"></span><p>VOL. 01 /</p><p class="accent">THE DJ VAULT</p><small>Dholak · Sambalpuri beats · sub-bass</small></div>
+                        <div class="sleeve-bottom"><span class="mono">Direct source rips</span><span class="sleeve-play"><i class="fa-solid fa-play"></i></span></div>
+                    </div>
+                </section>
+
+                <section class="block" aria-labelledby="sourcesTitle">
+                    <div class="block-head"><span id="sourcesTitle" class="mono label">Indexed portals &amp; direct feeds</span><span id="sourceCount" class="mono dim">8 sources</span></div>
+                    <div id="sourceChips" class="chips" role="group" aria-label="Filter by source"><span class="chip skeleton-chip skeleton"></span><span class="chip skeleton-chip skeleton"></span><span class="chip skeleton-chip skeleton"></span><span class="chip skeleton-chip skeleton"></span></div>
+                </section>
+
+                <section class="feature-grid" aria-label="Featured tracks">
+                    <article class="panel wide">
+                        <div class="panel-head">
+                            <h2><i class="fa-solid fa-fire"></i> Most downloaded</h2>
+                            <button id="topViewAll" class="link-action" type="button">Open page <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div id="topRail" class="rank-list"><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div></div>
+                    </article>
+                    <article class="panel narrow">
+                        <div class="panel-head">
+                            <h2><i class="fa-solid fa-bolt"></i> Newest drops</h2>
+                            <button id="newestViewAll" class="link-action" type="button">Open page <i class="fa-solid fa-circle"></i></button>
+                        </div>
+                        <div id="newestRail" class="mini-list"><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div></div>
+                    </article>
+                </section>
+            </div>
+
+            <!-- Most downloaded -->
+            <div id="view-top" class="view">
+                <div class="view-head"><span class="mono label">Source charts</span><h2>Most downloaded</h2><p>All-time top downloads read directly from each source's chart page.</p></div>
+                <article class="panel wide full-panel">
+                    <div class="panel-head"><h2><i class="fa-solid fa-fire"></i> Top downloads</h2><span id="topSiteLabel" class="mono dim">All sources</span></div>
+                    <div id="topFull" class="rank-list"><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div></div>
+                </article>
+            </div>
+
+            <!-- Newest -->
+            <div id="view-newest" class="view">
+                <div class="view-head"><span class="mono label">Fresh from the sitemaps</span><h2>Newest drops</h2><p>Latest uploads across every source, ordered by publish date.</p></div>
+                <article class="panel wide full-panel">
+                    <div class="panel-head"><h2><i class="fa-solid fa-bolt"></i> Latest uploads</h2><span class="mono dim">Live index</span></div>
+                    <div id="newestFull" class="rank-list"><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div><div class="rail-skeleton skeleton"></div></div>
+                </article>
+            </div>
+
+            <!-- Shared results / browse table -->
+            <section id="browseSection" class="block browse" aria-labelledby="resultsHeading">
+                <div class="browse-head">
+                    <div><h2 id="resultsHeading">Browse tracks</h2><p id="resultsMeta" class="mono dim">Loading tracks</p></div>
+                    <div class="browse-tools">
+                        <div class="tabs" role="tablist" aria-label="Views">
+                            <button class="tab active" data-mode="browse" role="tab" type="button" aria-selected="true">Discover</button>
+                            <button class="tab" data-mode="top" role="tab" type="button" aria-selected="false">Most downloaded</button>
+                            <button class="tab" data-mode="newest" role="tab" type="button" aria-selected="false">Newest</button>
+                        </div>
+                        <button id="filterToggle" class="button quiet small" type="button" aria-expanded="false"><i class="fa-solid fa-sliders"></i> Filters</button>
+                    </div>
+                </div>
+                <div id="filterPanel" class="filter-panel">
+                    <label class="filter-field">Minimum match <output id="minScoreValue">80</output><input id="minScore" type="range" min="0" max="100" value="80"></label>
+                    <label class="filter-field">Per page<select id="limitSelector"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="100">100</option></select></label>
+                    <button id="clearSearch" class="button quiet small" type="button">Reset</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="track-table">
+                        <thead><tr><th>#</th><th>Title &amp; portal</th><th class="hide-sm">Source</th><th class="hide-sm">Uploaded</th><th>Actions</th></tr></thead>
+                        <tbody id="resultsContainer" aria-live="polite"></tbody>
+                    </table>
+                </div>
+                <nav id="pagination" class="pagination hidden" aria-label="Pagination">
+                    <button id="prevBtn" class="page-btn" type="button" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div id="pageNumbers" class="page-numbers"></div>
+                    <button id="nextBtn" class="page-btn" type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+                </nav>
+            </section>
+
+            <footer class="footer"><span>All music rights belong to their respective owners.</span><button id="toTop" class="link-action" type="button">Back to top <i class="fa-solid fa-arrow-up"></i></button></footer>
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="bottom-link active" data-view="home" type="button" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover</span></button>
+        <button class="bottom-link" data-view="top" type="button"><i class="fa-solid fa-arrow-trend-up"></i><span>Top</span></button>
+        <button class="bottom-link" data-view="newest" type="button"><i class="fa-solid fa-shuffle"></i><span>Newest</span></button>
+        <button class="bottom-link" data-view="settings" type="button"><i class="fa-solid fa-sliders"></i><span>Settings</span></button>
+    </nav>
+
+    <section id="playerBar" class="player hidden" aria-label="Now playing">
+        <div class="player-art" id="playerArt" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></div>
+        <div class="player-meta"><p id="playerTitle">Nothing playing</p><span id="playerSite" class="mono">—</span></div>
+        <div class="player-controls">
+            <button id="playerPrev" class="icon-button" type="button" aria-label="Previous track"><i class="fa-solid fa-backward"></i></button>
+            <button id="playerPlayPause" class="play-button" type="button" aria-label="Play or pause"><i id="playerIcon" class="fa-solid fa-play"></i></button>
+            <button id="playerNext" class="icon-button" type="button" aria-label="Next track"><i class="fa-solid fa-forward"></i></button>
+            <button id="playerDownload" class="icon-button download" type="button" aria-label="Download current track"><i class="fa-solid fa-download"></i></button>
+        </div>
+        <div class="player-progress"><span id="playerCurrentTime" class="mono">0:00</span><div id="waveProgress" class="wave-progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="waveCanvas"></canvas></div><span id="playerDuration" class="mono">0:00</span></div>
+        <div class="player-extra"><button id="playerClose" class="icon-button" type="button" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button></div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">JavaScript is required to browse and play tracks.</p></noscript>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/player.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
 </html>
