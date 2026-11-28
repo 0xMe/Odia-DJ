@@ -3,7 +3,12 @@
 A modern music-discovery frontend for Odia DJ tracks. Live at
 <https://0xme.github.io/Odia-DJ/>. Visual design: [DESIGN.md](DESIGN.md).
 
-The API lives in a separate repo: [`0xMe/Odia-Dj-music`](https://github.com/0xMe/Odia-Dj-music).
+## API source
+
+The API implementation lives in a **private** repository, `0xMe/Odia-Dj-music`, so its
+source and commits are not publicly readable. You do not need access to it to use this
+frontend: the app talks only to the deployed Cloudflare Worker at
+`odia-dj-music.priyabrataghadai66.workers.dev`.
 
 ## Run locally
 
@@ -62,7 +67,8 @@ serves unrelated content).
 - `GET /api/youtube/audio?video=<id>` → direct audio stream URL for a video
 
 Browse/search items contain `url`, `last_modified`, `filename` and `domain`.
-Charts are downloaded from the source pages, so they are only available on the
-updated Flask API. Older deployments fall back to a locally ranked list.
+All endpoints above are served by the public Cloudflare Worker; no backend repo access
+is needed. Charts come from each source's own top-download page, and the newest feed is
+built from sitemap publish dates.
 
 All music rights belong to their respective owners.
